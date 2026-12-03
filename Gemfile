@@ -33,7 +33,7 @@ gem "bootsnap", require: false
 
 # Official Ruby SDK for the Model Context Protocol — powers the analytical tool server
 #
-# Held to 1.10.x. Each widening is checked the same way: initialize, tools/list
+# Held to 1.12.x. Each widening is checked the same way: initialize, tools/list
 # and tools/call are diffed over the mounted endpoint against the version being
 # left behind. 1.4.0 came back identical to 1.2.0 across every protocol version
 # the connector can name, including the modern one, which still negotiates down
@@ -42,8 +42,11 @@ gem "bootsnap", require: false
 # connector calls reusing an id cannot collide. 1.8.2 changed only initialize,
 # which no longer advertises listChanged — a stateless server cannot send those
 # notifications — and error paths normal traffic does not reach. 1.10.0 came
-# back identical to 1.8.2, error paths included.
-gem "mcp", "~> 1.10.0"
+# back identical to 1.8.2, error paths included. 1.12.0 matched 1.10.0 on every
+# tool call and the Mcp-Name header check, and changed two error paths: an
+# integer id wider than 128 bits is refused, and resources/read without a uri
+# is invalid params rather than empty contents.
+gem "mcp", "~> 1.12.0"
 
 # Anthropic API client for the website's chat and pre-generated content
 #
