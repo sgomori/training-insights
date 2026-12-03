@@ -160,7 +160,7 @@ Two gems carry deliberate ceilings:
   Two error paths changed: an integer id wider than 128 bits is refused with
   400 rather than echoed, and `resources/read` without a `uri` returns
   invalid params rather than empty contents.
-- `anthropic` at `~> 2.10.0`, so a change to refusal or fallback behaviour on
+- `anthropic` at `~> 2.14.0`, so a change to refusal or fallback behaviour on
   the visitor-facing path arrives as a reviewable PR. Read the gem diff on the
   beta messages resource and the stop-reason and fallback models; the rest of
   the SDK is surface this app never calls. The move to 2.x changed no app code:
@@ -177,7 +177,12 @@ Two gems carry deliberate ceilings:
   failures it did. 2.10.0 changed how hashes in undiscriminated unions are
   serialised, which is the shape `Ai::Client` sends, yet its request bodies
   came back byte-identical to 2.8.0. Its new 402 class is not retried, as no
-  402 was before.
+  402 was before. 2.14.0 left the beta messages resource, the stop-reason and
+  fallback models and `errors.rb` unchanged, and its request bodies came back
+  byte-identical to 2.10.0 across every stop reason, `pause_turn`, 429, 529,
+  500 and 402. Its new image-dimensions error is a 400, so nothing new is
+  retried. It brought `standardwebhooks` 1.4.1, used only by the SDK's
+  webhook verification, which this app never calls.
 
 Mechanics that repay the keystrokes:
 
