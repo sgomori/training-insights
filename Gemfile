@@ -46,7 +46,7 @@ gem "bootsnap", require: false
 # tool call and the Mcp-Name header check, and changed two error paths: an
 # integer id wider than 128 bits is refused, and resources/read without a uri
 # is invalid params rather than empty contents.
-gem "mcp", "~> 1.12.0"
+gem "mcp", "~> 1.13.0"
 
 # Anthropic API client for the website's chat and pre-generated content
 #
