@@ -50,7 +50,7 @@ gem "mcp", "~> 1.12.0"
 
 # Anthropic API client for the website's chat and pre-generated content
 #
-# Held to 2.14.x. This is the only paid API path and the one a visitor's
+# Held to 2.20.x. This is the only paid API path and the one a visitor's
 # question crosses, so a change to refusal or fallback behaviour should arrive
 # as a reviewable Dependabot PR rather than with a routine bundle update.
 gem "anthropic", "~> 2.20.0"
