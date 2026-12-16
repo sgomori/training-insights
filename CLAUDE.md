@@ -140,7 +140,7 @@ as its own PR.
 
 Two gems carry deliberate ceilings:
 
-- `mcp` at `~> 1.12.0`. Every widening is confirmed by diffing `initialize`,
+- `mcp` at `~> 1.13.1`. Every widening is confirmed by diffing `initialize`,
   `tools/list` and `tools/call` over the mounted endpoint against the version
   being left behind. The check is manual because no test covers that wire: the
   connector reaches the tools over the public `/mcp` URL. Run it under a
@@ -159,7 +159,11 @@ Two gems carry deliberate ceilings:
   and mismatch the tool called, and on a call carrying a progress token.
   Two error paths changed: an integer id wider than 128 bits is refused with
   400 rather than echoed, and `resources/read` without a `uri` returns
-  invalid params rather than empty contents.
+  invalid params rather than empty contents. 1.13.1 matched 1.12.0 on all
+  of those, on every protocol version, and on tool calls whose `arguments`
+  are absent or null. Only `tools/list` with `cursor: false` changed: it is
+  refused as invalid params rather than answered with the full list. No
+  client sends a cursor the server did not issue.
 - `anthropic` at `~> 2.20.0`, so a change to refusal or fallback behaviour on
   the visitor-facing path arrives as a reviewable PR. Read the gem diff on the
   beta messages resource and the stop-reason and fallback models; the rest of
