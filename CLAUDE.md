@@ -164,7 +164,7 @@ Two gems carry deliberate ceilings:
   are absent or null. Only `tools/list` with `cursor: false` changed: it is
   refused as invalid params rather than answered with the full list. No
   client sends a cursor the server did not issue.
-- `anthropic` at `~> 2.14.0`, so a change to refusal or fallback behaviour on
+- `anthropic` at `~> 2.20.0`, so a change to refusal or fallback behaviour on
   the visitor-facing path arrives as a reviewable PR. Read the gem diff on the
   beta messages resource and the stop-reason and fallback models; the rest of
   the SDK is surface this app never calls. The move to 2.x changed no app code:
@@ -187,6 +187,13 @@ Two gems carry deliberate ceilings:
   500 and 402. Its new image-dimensions error is a 400, so nothing new is
   retried. It brought `standardwebhooks` 1.4.1, used only by the SDK's
   webhook verification, which this app never calls.
+  2.20.0 adds a `cryptanalysis` category to the refusal stop details and the
+  fallback triggers; `Ai::Client` raises `Refused` on it as on any other
+  category. Its request bodies came back byte-identical to 2.14.0 across
+  every stop reason, `pause_turn`, 429, 529, 500, 402 and 400. A 503 with
+  `storage_not_ready` now raises `StorageNotReadyError`, which descends from
+  `InternalServerError`, so it is retried as before. Streaming stopped
+  substituting 600s for an unset timeout; the app does not stream.
 
 Mechanics that repay the keystrokes:
 
