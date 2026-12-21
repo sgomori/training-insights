@@ -55,7 +55,7 @@ gem "mcp", "~> 1.13.1"
 # Held to 2.20.x. This is the only paid API path and the one a visitor's
 # question crosses, so a change to refusal or fallback behaviour should arrive
 # as a reviewable Dependabot PR rather than with a routine bundle update.
-gem "anthropic", "~> 2.20.0"
+gem "anthropic", "~> 2.22.0"
 
 # IP-based rate limiting for the public MCP endpoint and chat
 gem "rack-attack"
