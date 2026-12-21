@@ -48,7 +48,7 @@ gem "bootsnap", require: false
 # is invalid params rather than empty contents. 1.13.1 matched 1.12.0 on all
 # of those and on tool calls whose arguments are absent or null. Its one change
 # is that a tools/list cursor of false is refused rather than ignored.
-gem "mcp", "~> 1.13.1"
+gem "mcp", "~> 1.14.0"
 
 # Anthropic API client for the website's chat and pre-generated content
 #
