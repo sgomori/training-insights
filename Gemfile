@@ -33,7 +33,7 @@ gem "bootsnap", require: false
 
 # Official Ruby SDK for the Model Context Protocol — powers the analytical tool server
 #
-# Held to 1.13.x. Each widening is checked the same way: initialize, tools/list
+# Held to 1.14.x. Each widening is checked the same way: initialize, tools/list
 # and tools/call are diffed over the mounted endpoint against the version being
 # left behind. 1.4.0 came back identical to 1.2.0 across every protocol version
 # the connector can name, including the modern one, which still negotiates down
@@ -47,15 +47,17 @@ gem "bootsnap", require: false
 # integer id wider than 128 bits is refused, and resources/read without a uri
 # is invalid params rather than empty contents. 1.13.1 matched 1.12.0 on all
 # of those and on tool calls whose arguments are absent or null. Its one change
-# is that a tools/list cursor of false is refused rather than ignored.
-gem "mcp", "~> 1.13.1"
+# is that a tools/list cursor of false is refused rather than ignored. 1.14.0
+# matched 1.13.1 except that a 2026-07-28 request carrying a session id is
+# served, with the header ignored, rather than refused.
+gem "mcp", "~> 1.14.0"
 
 # Anthropic API client for the website's chat and pre-generated content
 #
-# Held to 2.20.x. This is the only paid API path and the one a visitor's
+# Held to 2.22.x. This is the only paid API path and the one a visitor's
 # question crosses, so a change to refusal or fallback behaviour should arrive
 # as a reviewable Dependabot PR rather than with a routine bundle update.
-gem "anthropic", "~> 2.20.0"
+gem "anthropic", "~> 2.22.0"
 
 # IP-based rate limiting for the public MCP endpoint and chat
 gem "rack-attack"

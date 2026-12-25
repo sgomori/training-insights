@@ -140,7 +140,7 @@ as its own PR.
 
 Two gems carry deliberate ceilings:
 
-- `mcp` at `~> 1.13.1`. Every widening is confirmed by diffing `initialize`,
+- `mcp` at `~> 1.14.0`. Every widening is confirmed by diffing `initialize`,
   `tools/list` and `tools/call` over the mounted endpoint against the version
   being left behind. The check is manual because no test covers that wire: the
   connector reaches the tools over the public `/mcp` URL. Run it under a
@@ -163,8 +163,12 @@ Two gems carry deliberate ceilings:
   of those, on every protocol version, and on tool calls whose `arguments`
   are absent or null. Only `tools/list` with `cursor: false` changed: it is
   refused as invalid params rather than answered with the full list. No
-  client sends a cursor the server did not issue.
-- `anthropic` at `~> 2.20.0`, so a change to refusal or fallback behaviour on
+  client sends a cursor the server did not issue. 1.14.0 matched 1.13.1 on
+  all of those. Only a 2026-07-28 request carrying an `Mcp-Session-Id`
+  changed: the header is ignored and the request served, rather than refused
+  with 400, since a stateless server has no session for it to name. The new
+  tasks extension is off unless configured.
+- `anthropic` at `~> 2.22.0`, so a change to refusal or fallback behaviour on
   the visitor-facing path arrives as a reviewable PR. Read the gem diff on the
   beta messages resource and the stop-reason and fallback models; the rest of
   the SDK is surface this app never calls. The move to 2.x changed no app code:
@@ -194,6 +198,11 @@ Two gems carry deliberate ceilings:
   `storage_not_ready` now raises `StorageNotReadyError`, which descends from
   `InternalServerError`, so it is retried as before. Streaming stopped
   substituting 600s for an unset timeout; the app does not stream.
+  2.22.0 changed only documentation in the refusal stop details, and its
+  request bodies came back byte-identical to 2.20.0 across every stop reason,
+  `pause_turn`, 429, 529, 500, 503, 402, 401, 404 and 400. A 400 with
+  `mcp_server_name_invalid` now raises its own class, which descends from
+  `BadRequestError`, so it is not retried, as before.
 
 Mechanics that repay the keystrokes:
 
