@@ -140,7 +140,7 @@ as its own PR.
 
 Two gems carry deliberate ceilings:
 
-- `mcp` at `~> 1.13.1`. Every widening is confirmed by diffing `initialize`,
+- `mcp` at `~> 1.14.0`. Every widening is confirmed by diffing `initialize`,
   `tools/list` and `tools/call` over the mounted endpoint against the version
   being left behind. The check is manual because no test covers that wire: the
   connector reaches the tools over the public `/mcp` URL. Run it under a
@@ -163,7 +163,11 @@ Two gems carry deliberate ceilings:
   of those, on every protocol version, and on tool calls whose `arguments`
   are absent or null. Only `tools/list` with `cursor: false` changed: it is
   refused as invalid params rather than answered with the full list. No
-  client sends a cursor the server did not issue.
+  client sends a cursor the server did not issue. 1.14.0 matched 1.13.1 on
+  all of those. Only a 2026-07-28 request carrying an `Mcp-Session-Id`
+  changed: the header is ignored and the request served, rather than refused
+  with 400, since a stateless server has no session for it to name. The new
+  tasks extension is off unless configured.
 - `anthropic` at `~> 2.22.0`, so a change to refusal or fallback behaviour on
   the visitor-facing path arrives as a reviewable PR. Read the gem diff on the
   beta messages resource and the stop-reason and fallback models; the rest of
